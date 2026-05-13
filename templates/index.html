@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1>All Students</h1>
+    <a href="{{ url_for('add') }}" class="btn btn-green">+ Add New Student</a>
+</div>
+{% if students %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Age</th><th>Course</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for s in students %}
+    <tr>
+        <td>{{ s['id'] }}</td>
+        <td>{{ s['name'] }}</td>
+        <td>{{ s['age'] }}</td>
+        <td>{{ s['course'] }}</td>
+        <td class="actions">
+            <a href="{{ url_for('edit', id=s['id']) }}" class="btn btn-blue">Edit</a>
+            <a href="{{ url_for('delete', id=s['id']) }}" class="btn btn-red"
+               onclick="return confirm('Delete this student?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-msg">No students yet. Add one!</p>
+{% endif %}
+{% endblock %}
